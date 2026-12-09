@@ -19,8 +19,8 @@ Objective: assemble the final degree-project delivery required by `entregables/E
 | T2 | S3 | inline (passive docs: firebase/README.md) | done | b41d3fd |
 | T3 | S1 | inline (technical manual, markdown → docx/pdf) | done | (manuals commit) |
 | T4 | S1 | inline (user manual; real screenshots need a phone over adb) | text done; 8 screenshots pending (capturas/01..08) | (manuals commit) |
-| T5 | S6 | inline (TG final document via docs/manuales/tg_final.py) | done (39 pages; PDF in scratch, regenerate) | (thesis commit) |
-| T6 | S2, S4, S5 | inline (tag, APK, zip) — push/release is a user decision | pending | |
+| T5 | S6 | inline (TG final document via docs/manuales/tg_final.py) | done (39 pages; docx gitignored, in zip only) | 95b5287 |
+| T6 | S2, S4, S5 | inline (tag, APK, zip) | done except phone checks | tag v1.0.0 = 95b5287 |
 
 Route rationale: all units are passive documents written by the parent; no code changes, so no OpenCode/Codex writer. One read-only explorer mapped the codebase for the manuals.
 
@@ -35,3 +35,4 @@ Route rationale: all units are passive documents written by the parent; no code 
 - L7 (T6, in progress): APK rebuild in mock mode running (prebuild --clean wiped android/local.properties; restored sdk.dir=/home/josue/Android/Sdk). Pending: verify APK (apksigner, mock bundle, Ruta 1), 8 screenshots via adb, merge to main, push, tag v1.0.0, Release, assemble TG_Rangel_Medina.zip.
 - L8 (user, 2026-12-08): repo is PUBLIC and the final report has cédulas/phones → "Sacarlo del repo (Recommended)". The final .docx is gitignored and delivered only in the zip; the generator script stays in the repo.
 - L9 (T6): APK rebuilt (mock, BUILD SUCCESSFUL 10m31s): 154 MB, 4 ABIs, minSdk 24 / target 36, versionName 1.0.0, signed with the project key (SHA-256 b68bc7fe…12b312), no Firebase plugins in build.gradle, bundle contains "Ruta 1 Claret".
+- L10 (T6): main fast-forwarded and pushed; annotated tag v1.0.0 → 95b5287; GitHub Release https://github.com/josuerangel2005/busdriver/releases/tag/v1.0.0 with Buseta_Ya_v1.0.0.apk. Package /home/josue/Documentos/Universidad/TG_Rangel_Medina/ (01 TG+manuals docx/pdf, 02 APK+INSTRUCCIONES.md, 03 rules/seed/firebase.json/LEEME, 04 git-archive zip + REPOSITORIO.txt, CREDENCIALES_DE_PRUEBA.txt) zipped to TG_Rangel_Medina.zip (66 MB → must go by Drive link). Pending: 8 user-manual screenshots (needs phone over adb) then rebuild manuals and re-zip; install the release APK on a phone (uninstalling the debug build wipes local data).
