@@ -50,3 +50,6 @@ example
 
 # Firebase emulator logs
 *-debug.log
+
+# Final degree-project report contains personal data; delivered only in the zip
+docs/Trabajo_de_grado_rastreo_transporte_cucuta_final.docx

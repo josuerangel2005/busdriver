@@ -15,11 +15,11 @@ Objective: assemble the final degree-project delivery required by `entregables/E
 
 | ID | Specs | Route | Status | Commit |
 |----|-------|-------|--------|--------|
-| T1 | S4 | inline (passive: LICENSE, third-party notices) | pending | |
-| T2 | S3 | inline (passive docs: firebase/README.md) | pending | |
-| T3 | S1 | inline (technical manual, markdown → docx/pdf) | pending | |
-| T4 | S1 | inline (user manual; real screenshots need a phone over adb) | pending | |
-| T5 | S6 | inline (TG final document) | pending | |
+| T1 | S4 | inline (passive: LICENSE, third-party notices) | done | b41d3fd |
+| T2 | S3 | inline (passive docs: firebase/README.md) | done | b41d3fd |
+| T3 | S1 | inline (technical manual, markdown → docx/pdf) | done | (manuals commit) |
+| T4 | S1 | inline (user manual; real screenshots need a phone over adb) | text done; 8 screenshots pending (capturas/01..08) | (manuals commit) |
+| T5 | S6 | inline (TG final document via docs/manuales/tg_final.py) | done (39 pages; PDF in scratch, regenerate) | (thesis commit) |
 | T6 | S2, S4, S5 | inline (tag, APK, zip) — push/release is a user decision | pending | |
 
 Route rationale: all units are passive documents written by the parent; no code changes, so no OpenCode/Codex writer. One read-only explorer mapped the codebase for the manuals.
@@ -28,3 +28,10 @@ Route rationale: all units are passive documents written by the parent; no code 
 
 - L1 (2026-12-08, user): "analice los enrtegables" → analysis; then "proceda como mejor le parezca".
 - L2: Authors from the TG cover: Yenderson Josué Rangel Martínez, Kevin Sebastian Medina Nava → `TG_Rangel_Medina.zip`. No git tag exists; no LICENSE; APK at android/app/build/outputs/apk/release/app-release.apk (release-signed per app-completion L7). poster/shots are HTML mockups with invented values, not usable as manual screenshots. No phone connected over adb.
+- L3 (T1-T2): MIT LICENSE (both authors), THIRD_PARTY_LICENSES.md generated from node_modules (45 MIT, 6 Apache-2.0, 1 MIT AND OFL-1.1), firebase/README.md (engine, node tree, data dictionary, rules, seed, backup/restore by node). Passive: structural readback.
+- L4 (T3-T4): docs/manuales/{manual_tecnico,manual_usuario}.md + diagramas/*.dot (graphviz /usr/bin/dot; `dot` on PATH is a dotfiles script) + build.sh (pandoc + LibreOffice UNO convert.py to refresh the TOC and export PDF). Checks run 2026-12-08: vitest 23 files / 160 passed; test:rules 18 passed; tsc clean. Technical manual 17 pages. User manual needs real screenshots; no phone, no emulator installed. APK on disk is from 2026-11-22 14:47, older than b74b66d (Ruta 1), so it must be rebuilt for delivery.
+- L5 (user, 2026-12-08, AskUserQuestion): field data → "Declarar no ejecutado (Recommended)"; APK → "Modo simulado (Recommended)"; GitHub → "Sí, tag + release al final" (merge docs/final-delivery into main, push, tag v1.0.0, Release with the APK).
+- L6 (T5): docs/Trabajo_de_grado_rastreo_transporte_cucuta_final.docx generated from the revisado copy by docs/manuales/tg_final.py (new 3.1 Introducción, 6.1 methodology, 6.6 development per OE, 7.2 evidence tables 7.2/7.3, 7.4 causes, 8 Conclusiones y recomendaciones, 9 Referencias, F.2 AI disclosure, TOC/lists as real fields refreshed by convert.py). OE1/OE5 declared not executed. Section break after list of figures preserved.
+- L7 (T6, in progress): APK rebuild in mock mode running (prebuild --clean wiped android/local.properties; restored sdk.dir=/home/josue/Android/Sdk). Pending: verify APK (apksigner, mock bundle, Ruta 1), 8 screenshots via adb, merge to main, push, tag v1.0.0, Release, assemble TG_Rangel_Medina.zip.
+- L8 (user, 2026-12-08): repo is PUBLIC and the final report has cédulas/phones → "Sacarlo del repo (Recommended)". The final .docx is gitignored and delivered only in the zip; the generator script stays in the repo.
+- L9 (T6): APK rebuilt (mock, BUILD SUCCESSFUL 10m31s): 154 MB, 4 ABIs, minSdk 24 / target 36, versionName 1.0.0, signed with the project key (SHA-256 b68bc7fe…12b312), no Firebase plugins in build.gradle, bundle contains "Ruta 1 Claret".
