@@ -37,7 +37,7 @@ La aplicación tiene tres perfiles:
 
 Al abrir la aplicación aparece la pantalla de inicio con tres opciones:
 
-![Pantalla de inicio y selección de perfil](capturas/01_inicio.png){width=45%}
+![Pantalla de inicio y selección de perfil](capturas/01_inicio.png){height=9cm}
 
 1. Toque **«Soy pasajero»** para consultar las busetas.
 2. Toque **«Soy conductor»** para iniciar un turno.
@@ -61,7 +61,7 @@ La aplicación no tiene la opción «Olvidé mi contraseña». Si un administrad
 
 ## Ver la ruta y las busetas en el mapa
 
-![Mapa del pasajero](capturas/02_pasajero_mapa.png){width=45%}
+![Mapa del pasajero](capturas/02_pasajero_mapa.png){height=9cm}
 
 1. En la pantalla de inicio, toque **«Soy pasajero»**.
 2. En el selector de la parte superior, elija la **línea** y el **sentido**. La aplicación recuerda su elección.
@@ -83,7 +83,7 @@ La aplicación no tiene la opción «Olvidé mi contraseña». Si un administrad
 1. Debajo del mapa, en el panel **«Próximas paradas»**, cada paradero muestra el tiempo estimado, por ejemplo «4 min» o «menos de 1 min», y la distancia.
 2. Toque **«Ver detalle»** para abrir la pantalla **«Tiempo estimado»**, con la lista completa de paradas.
 
-   ![Detalle del tiempo estimado](capturas/03_pasajero_eta.png){width=45%}
+   ![Detalle del tiempo estimado](capturas/03_pasajero_eta.png){height=9cm}
 
 3. Las paradas por las que la buseta ya pasó aparecen marcadas como pasadas. Las distancias se miden sobre el recorrido de la ruta, no en línea recta.
 4. Toque **«Volver al mapa»** para regresar.
@@ -120,14 +120,14 @@ La primera vez que entra como conductor, la aplicación muestra el **«Aviso de 
 - Quién puede verlos.
 - Cómo se controlan.
 
-![Aviso de tratamiento de datos](capturas/04_conductor_aviso.png){width=45%}
+![Aviso de tratamiento de datos](capturas/04_conductor_aviso.png){height=9cm}
 
 1. Lea el aviso completo.
 2. Toque **«Acepto y continúo»**. Sin esta aceptación la aplicación no comparte su ubicación.
 
 ## Iniciar el turno
 
-![Panel del conductor](capturas/05_conductor_panel.png){width=45%}
+![Panel del conductor](capturas/05_conductor_panel.png){height=9cm}
 
 1. En el **«Panel del conductor»**, elija la **línea** y el **sentido** que va a recorrer.
 2. Toque **«Iniciar turno»**.
@@ -156,7 +156,7 @@ Toque **«Finalizar turno»**. La buseta deja de aparecer para los pasajeros y l
 
 ## Iniciar sesión
 
-![Ingreso de administrador](capturas/06_admin_login.png){width=45%}
+![Ingreso de administrador](capturas/06_admin_login.png){height=9cm}
 
 1. En la pantalla de inicio, toque **«Soy administrador»**.
 2. Escriba su **correo electrónico** y su **contraseña**.
@@ -164,7 +164,7 @@ Toque **«Finalizar turno»**. La buseta deja de aparecer para los pasajeros y l
 
 ## Ver y activar o desactivar líneas
 
-![Lista de líneas del administrador](capturas/07_admin_lineas.png){width=45%}
+![Lista de líneas del administrador](capturas/07_admin_lineas.png){height=9cm}
 
 La pantalla **«Administración»** lista las líneas con sus dos sentidos (ida y vuelta) y su estado, **Activa** o **Inactiva**.
 
@@ -174,7 +174,7 @@ La pantalla **«Administración»** lista las líneas con sus dos sentidos (ida 
 
 ## Crear o editar una línea
 
-![Editor de líneas](capturas/08_admin_editor.png){width=45%}
+![Editor de líneas](capturas/08_admin_editor.png){height=9cm}
 
 1. Toque **«Nueva línea»**, o **«Editar»** en una línea existente.
 2. En la pestaña **«Trazado»**, toque el mapa para agregar puntos **en el orden del recorrido de ida**. Puede **«Deshacer»** o **«Quitar punto»**.
