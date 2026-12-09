@@ -1,0 +1,14 @@
+digraph G {
+  rankdir=LR; node [shape=box3d, fontname="Liberation Sans", fontsize=11]; edge [fontname="Liberation Sans", fontsize=9];
+  driver [label="Teléfono Android del conductor\nAPK Buseta Ya · rol conductor\nservicio en primer plano + GPS"];
+  passenger [label="Teléfono Android del pasajero\nAPK Buseta Ya · rol pasajero"];
+  admin [label="Teléfono del administrador\nAPK Buseta Ya · rol admin"];
+  subgraph cluster_g { label="Google Cloud (proyecto Firebase, plan Spark)"; style=rounded;
+    fauth [label="Firebase Authentication", shape=box]; fdb [label="Realtime Database\n+ reglas de seguridad", shape=cylinder]; }
+  tiles [label="tiles.openfreemap.org", shape=box]; osrm [label="router.project-osrm.org", shape=box];
+  driver -> fdb [label="vehiculos_activos/<uid>\ncada ~8 s (HTTPS/WSS)"];
+  fdb -> passenger [label="suscripción en tiempo real"];
+  admin -> fdb [label="rutas, paradas"]; admin -> osrm [label="HTTPS"];
+  {driver passenger admin} -> fauth [style=dashed];
+  passenger -> tiles [style=dashed, label="teselas"];
+}

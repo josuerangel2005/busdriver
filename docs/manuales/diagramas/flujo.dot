@@ -1,0 +1,11 @@
+digraph G {
+  rankdir=TB; node [shape=box, style=rounded, fontname="Liberation Sans", fontsize=10]; edge [fontname="Liberation Sans", fontsize=9];
+  a [label="1. GPS entrega una lectura\n(cada ~8 s, también con la pantalla bloqueada)"];
+  b [label="2. Tarea en segundo plano calcula la velocidad suavizada\nv = 0,6·v_anterior + 0,4·v_medida"];
+  c [label="3. Escribe vehiculos_activos/<uid>\n(timeout 8 s; registra el ping en SQLite)"];
+  d [label="4. Reglas validan uid y consentimiento"];
+  e [label="5. El pasajero recibe el cambio por suscripción (onValue)"];
+  f [label="6. ETA por parada: distancia restante sobre la polilínea / velocidad efectiva\n(respaldo 5,5 m/s; dato > 30 s = desactualizado)"];
+  g [label="7. Mapa y lista «Próximas paradas» se actualizan"];
+  a->b->c->d->e->f->g;
+}

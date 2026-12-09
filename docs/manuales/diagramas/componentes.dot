@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=TB; fontname="Liberation Sans"; node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", fontname="Liberation Sans", fontsize=11]; edge [fontname="Liberation Sans", fontsize=9];
+  subgraph cluster_app { label="App móvil Buseta Ya (Expo / React Native)"; style="rounded"; color="#141414";
+    ui [label="Pantallas (expo-router)\nselección de rol · pasajero · conductor · admin", fillcolor="#FFF4D1"];
+    stores [label="Estado (zustand)\nauth · connection · routeCatalog · tracking"];
+    lib [label="Lógica de dominio (src/lib)\neta · geo · adminLine · métricas"];
+    repo [label="Repositorio (src/services)\nfirebaseRepository | mockRepository"];
+    task [label="Tarea en segundo plano\nrastreo-background-location", fillcolor="#E6F2EB"];
+    sqlite [label="SQLite local\nmetricas.db", shape=cylinder];
+    async [label="AsyncStorage\nsesión, ruta, caché", shape=cylinder];
+    ui -> stores; ui -> lib; stores -> repo; task -> repo; task -> sqlite; ui -> sqlite; stores -> async;
+  }
+  auth [label="Firebase Authentication\nanónima · correo/contraseña", fillcolor="#E8F0FA"];
+  rtdb [label="Firebase Realtime Database\nrutas · paradas · vehiculos_activos", shape=cylinder, fillcolor="#E8F0FA"];
+  tiles [label="OpenFreeMap / OpenStreetMap\nestilo y teselas del mapa", fillcolor="#F1F0E9"];
+  osrm [label="OSRM público\najuste a las calles (admin)", fillcolor="#F1F0E9"];
+  gps [label="GPS del teléfono\n(expo-location)", fillcolor="#F1F0E9"];
+  repo -> auth [label="inicio de sesión"]; repo -> rtdb [label="lectura y escritura\nen tiempo real"];
+  ui -> tiles [label="MapLibre"]; lib -> osrm [label="HTTPS, timeout 10 s"]; gps -> task;
+}
