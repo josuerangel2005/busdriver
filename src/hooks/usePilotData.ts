@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { PILOT_ROUTE_ID } from '@/constants/config';
+import { hasUsableTrace } from '@/data/routeCatalog';
 import { logLatency } from '@/lib/fieldLog';
 import { createLatencyTracker } from '@/lib/fieldTest';
 import { getRepository } from '@/services/repository';
@@ -14,7 +15,9 @@ export function usePilotData(routeId: string = PILOT_ROUTE_ID) {
   useEffect(() => {
     const repository = getRepository();
     const trackLatencies = createLatencyTracker();
-    const unsubscribeRoute = repository.subscribeRoute(routeId, setRuta);
+    const unsubscribeRoute = repository.subscribeRoute(routeId, (snapshot) => {
+      setRuta(hasUsableTrace(snapshot) ? snapshot : null);
+    });
     const unsubscribeStops = repository.subscribeStops(routeId, setParadas);
     const unsubscribeVehicles = repository.subscribeVehicles((snapshot) => {
       const recibidoEn = Date.now();

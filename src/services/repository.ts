@@ -15,6 +15,7 @@ export type Repository = {
     onError?: (error: Error) => void,
   ): Unsubscribe;
   subscribeRoute(routeId: string, onData: (ruta: Ruta | null) => void): Unsubscribe;
+  subscribeRoutes(onData: (rutas: Ruta[]) => void): Unsubscribe;
   subscribeStops(routeId: string, onData: (paradas: Parada[]) => void): Unsubscribe;
   publishVehicle(vehiculo: VehiculoActivo): Promise<void>;
   setService(vehiculoId: string, enServicio: boolean): Promise<void>;

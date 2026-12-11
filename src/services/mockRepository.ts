@@ -185,6 +185,11 @@ export const mockRepository: Repository = {
     return () => undefined;
   },
 
+  subscribeRoutes(onData): Unsubscribe {
+    onData([PLACEHOLDER_ROUTE]);
+    return () => undefined;
+  },
+
   subscribeStops(routeId, onData): Unsubscribe {
     onData(PLACEHOLDER_PARADAS.filter((parada) => parada.ruta_id === routeId));
     return () => undefined;

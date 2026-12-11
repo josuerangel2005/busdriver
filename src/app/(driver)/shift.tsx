@@ -8,9 +8,10 @@ import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { Placard } from '@/components/Placard';
 import { Screen } from '@/components/Screen';
-import { PILOT_ROUTE_ID, USE_MOCK } from '@/constants/config';
+import { USE_MOCK } from '@/constants/config';
 import { colors, font, fontFamily, spacing } from '@/constants/theme';
-import { PLACEHOLDER_ROUTE } from '@/data/seed';
+import { hasUsableTrace, routeOptions } from '@/data/routeCatalog';
+import { useRoutes } from '@/hooks/useRoutes';
 import { clearFieldLogs, exportFieldLogCsv, listPings } from '@/lib/fieldLog';
 import { summarizePings } from '@/lib/fieldTest';
 import { canSwitchRole } from '@/lib/roleSwitch';
@@ -23,13 +24,27 @@ import {
 } from '@/services/tracking';
 import { useAuthStore } from '@/stores/auth';
 import { useTrackingStore } from '@/stores/tracking';
+import { useRouteStore } from '@/stores/route';
 
 export default function ShiftScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const uid = useAuthStore((state) => state.uid);
   const role = useAuthStore((state) => state.role);
-  const { active, loading, refresh, setActive } = useTrackingStore();
+  const { active, loading, session: activeSession, refresh, setActive } = useTrackingStore();
+  const selectedId = useRouteStore((state) => state.selectedId);
+  const selectRoute = useRouteStore((state) => state.select);
+  const routes = useRoutes();
+  const options = useMemo(() => routeOptions(routes), [routes]);
+  const selectedRoute = routes.find((route) => route.id === (active ? activeSession?.rutaId : selectedId));
+  const selectedOption = options.find((route) => route.id === selectedId);
+  const routeReady = hasUsableTrace(selectedRoute);
+
+  useEffect(() => {
+    if (!active && options.length > 0 && !options.some((option) => option.id === selectedId)) {
+      selectRoute(options[0].id);
+    }
+  }, [active, options, selectedId, selectRoute]);
   const [checking, setChecking] = useState(true);
   const [working, setWorking] = useState(false);
   const [pings, setPings] = useState(() => listPings());
@@ -73,6 +88,10 @@ export default function ShiftScreen() {
     if (!uid) {
       return;
     }
+    if (!routeReady || !selectedRoute) {
+      Alert.alert('Recorrido sin trazar', 'Esta ruta necesita un trazado GPS verificado antes de iniciar el turno.');
+      return;
+    }
     setWorking(true);
     try {
       if (!USE_MOCK) {
@@ -85,13 +104,13 @@ export default function ShiftScreen() {
           return;
         }
       }
-      const session = { vehiculoId: uid, rutaId: PILOT_ROUTE_ID };
+      const session = { vehiculoId: uid, rutaId: selectedRoute.id };
       await beginShift(
         {
           getCurrentPosition: USE_MOCK
             ? async () => ({
-                lat: PLACEHOLDER_ROUTE.polyline[0].latitude,
-                lng: PLACEHOLDER_ROUTE.polyline[0].longitude,
+                lat: selectedRoute.polyline[0].latitude,
+                lng: selectedRoute.polyline[0].longitude,
                 timestamp: Date.now(),
                 speed: 0,
               })
@@ -217,10 +236,32 @@ export default function ShiftScreen() {
         </Placard>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{PLACEHOLDER_ROUTE.nombre}</Text>
-          <Text style={styles.muted}>
-            {PLACEHOLDER_ROUTE.polyline.length} puntos de recorrido · actualización cada 10 s
-          </Text>
+          <Text style={styles.sectionTitle}>Escoge tu recorrido</Text>
+          <Text style={styles.muted}>Selecciona el letrero del bus antes de iniciar el turno.</Text>
+          {options.map((option) => {
+            const trace = routes.find((route) => route.id === option.id);
+            const ready = hasUsableTrace(trace);
+            const selected = option.id === (active ? selectedRoute?.id : selectedId);
+            return (
+              <Placard
+                key={option.id}
+                tone={ready ? 'yellow' : 'passed'}
+                selected={selected}
+                onPress={active ? undefined : () => selectRoute(option.id)}
+              >
+                <Text style={styles.sectionTitle}>{option.nombre}</Text>
+                <Text style={styles.muted}>
+                  {ready ? `${trace?.polyline.length} puntos GPS · listo para rastreo` : 'Pendiente de trazado GPS'}
+                </Text>
+              </Placard>
+            );
+          })}
+          {selectedRoute?.calles?.length ? (
+            <Text style={styles.muted}>Calles del recorrido: {selectedRoute.calles.join(' · ')}</Text>
+          ) : selectedOption?.letrero?.length ? (
+            <Text style={styles.muted}>Texto del letrero: {selectedOption.letrero.join(' · ')}</Text>
+          ) : null}
+          {!routeReady ? <Text style={styles.muted}>El letrero no define por sí solo las calles exactas. Carga y verifica la línea GPS para habilitar esta ruta.</Text> : null}
         </View>
 
         <View style={styles.section}>
@@ -291,6 +332,7 @@ export default function ShiftScreen() {
           label={active ? 'Finalizar turno' : 'Iniciar turno'}
           variant={active ? 'danger' : 'primary'}
           loading={working}
+          disabled={!active && !routeReady}
           onPress={active ? handleEndShift : handleBeginShift}
         />
       </View>

@@ -13,6 +13,13 @@
         "buildType": "apk"
       }
     },
+    "standalone": {
+      "distribution": "internal",
+      "developmentClient": false,
+      "android": {
+        "buildType": "apk"
+      }
+    },
     "production": {}
   }
 }

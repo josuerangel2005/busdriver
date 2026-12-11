@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Badge } from '@/components/Badge';
@@ -8,15 +8,28 @@ import { Placard } from '@/components/Placard';
 import { RouteMap } from '@/components/RouteMap';
 import { Screen } from '@/components/Screen';
 import { colors, font, fontFamily, spacing } from '@/constants/theme';
+import { hasUsableTrace } from '@/data/routeCatalog';
 import { useNow, usePilotData } from '@/hooks/usePilotData';
+import { useRoutes } from '@/hooks/useRoutes';
 import { computeBestStopEtas, isStale } from '@/lib/eta';
 import { useAuthStore } from '@/stores/auth';
+import { useRouteStore } from '@/stores/route';
 
 export default function PassengerMapScreen() {
   const router = useRouter();
-  const { ruta, paradas, vehiculos } = usePilotData();
+  const selectedId = useRouteStore((state) => state.selectedId);
+  const selectRoute = useRouteStore((state) => state.select);
+  const routes = useRoutes();
+  const { ruta, paradas, vehiculos } = usePilotData(selectedId);
   const now = useNow(5_000);
   const [selectedStopId, setSelectedStopId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const available = routes.filter(hasUsableTrace);
+    if (available.length > 0 && !available.some((option) => option.id === selectedId)) {
+      selectRoute(available[0].id);
+    }
+  }, [routes, selectedId, selectRoute]);
 
   async function handleChangeRole() {
     await useAuthStore.getState().signOut();
@@ -60,7 +73,7 @@ export default function PassengerMapScreen() {
         <RouteMap
           ruta={ruta}
           paradas={paradas}
-          vehiculos={activeVehicles}
+          vehiculos={routeVehicles}
           selectedStopId={selectedStopId}
           onSelectStop={(parada) => setSelectedStopId(parada.id)}
           now={now}
@@ -70,7 +83,7 @@ export default function PassengerMapScreen() {
           <Placard tone="plain">
             <View style={styles.placardContent}>
               <View style={styles.overlayHeader}>
-                <Text style={styles.routeName} numberOfLines={1}>
+                <Text style={styles.routeName} numberOfLines={2}>
                   {ruta?.nombre ?? 'Cargando ruta…'}
                 </Text>
                 <Badge
@@ -98,6 +111,24 @@ export default function PassengerMapScreen() {
       </View>
 
       <View style={styles.panel}>
+        <ScrollView
+          horizontal
+          style={styles.routeSelector}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.routeChoices}
+        >
+          {routes.filter(hasUsableTrace).map((option) => (
+            <Pressable
+              key={option.id}
+              accessibilityRole="button"
+              accessibilityState={{ selected: selectedId === option.id }}
+              onPress={() => { selectRoute(option.id); setSelectedStopId(null); }}
+              style={[styles.routeChoice, selectedId === option.id && styles.routeChoiceSelected]}
+            >
+              <Text style={styles.routeChoiceText}>{option.nombre}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
         <View style={styles.panelHeader}>
           <Text style={styles.panelTitle}>Próximas paradas</Text>
           <Pressable
@@ -111,6 +142,7 @@ export default function PassengerMapScreen() {
         </View>
 
         <ScrollView
+          style={styles.stopsScroll}
           contentContainerStyle={styles.list}
           showsVerticalScrollIndicator={false}
         >
@@ -172,10 +204,16 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   panel: {
-    maxHeight: '48%',
+    height: '44%',
     backgroundColor: colors.ground,
     paddingTop: spacing.sm,
   },
+  routeSelector: { flexGrow: 0, flexShrink: 0, height: 58 },
+  routeChoices: { gap: spacing.sm, paddingHorizontal: spacing.md, alignItems: 'center' },
+  routeChoice: { borderWidth: 2, borderColor: colors.ink, paddingHorizontal: spacing.md, height: 44, justifyContent: 'center' },
+  routeChoiceSelected: { backgroundColor: colors.signYellow },
+  routeChoiceText: { color: colors.ink, fontWeight: '700', fontSize: 14 },
+  stopsScroll: { flex: 1 },
   panelHeader: {
     flexDirection: 'row',
     alignItems: 'center',

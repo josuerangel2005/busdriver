@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="288" viewBox="0 0 190 96" role="img" aria-label="Bus urbano en movimiento">
+      <g>
+        <path
+          d="M22 14h121c10 0 17 4 24 14l15 22c3 5 5 11 5 17v12H14V28c0-8 2-14 8-14Z"
+          fill="#E5E9EC"
+          stroke="#111111"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+        <path d="M15 63h171v16H15z" fill="#FFA526" />
+        <path
+          d="M25 23h33v26H22l3-26Zm41 0h35v26H66V23Zm43 0h28v26h-28V23Zm36 1h3c5 1 9 5 14 12l9 13h-26V24Z"
+          fill="#A9DFF4"
+          stroke="#52616A"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <path d="M104 18v59" fill="none" stroke="#111111" stroke-width="2.5" />
+        <rect
+          x="108"
+          y="52"
+          width="25"
+          height="25"
+          rx="2"
+          fill="#F7F7F4"
+          stroke="#7D878D"
+          stroke-width="2"
+        />
+        <path d="M120.5 53v23" stroke="#BEC6CB" stroke-width="2" />
+        <path
+          d="M172 49h9c4 6 6 13 6 20v10h-20l5-30Z"
+          fill="#424B52"
+          stroke="#111111"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <rect
+          x="181"
+          y="58"
+          width="7"
+          height="10"
+          rx="2"
+          fill="#FFC82C"
+          stroke="#111111"
+          stroke-width="2"
+        />
+        <rect
+          x="8"
+          y="68"
+          width="11"
+          height="9"
+          rx="3"
+          fill="#E34B40"
+          stroke="#111111"
+          stroke-width="2"
+        />
+        <path
+          d="M146 50v14M150 50h4"
+          fill="none"
+          stroke="#58636A"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+      </g>
+
+      <g>
+        <circle cx="49" cy="82" r="14" fill="#111111" />
+        <circle cx="49" cy="82" r="8" fill="#F6F4EC" stroke="#66717A" stroke-width="2" />
+        <path d="M49 75v14M42 82h14M44 77l10 10M54 77 44 87" stroke="#FFA526" stroke-width="2" />
+        <circle cx="49" cy="82" r="2.5" fill="#F6F4EC" />
+      </g>
+      <g>
+        <circle cx="151" cy="82" r="14" fill="#111111" />
+        <circle cx="151" cy="82" r="8" fill="#F6F4EC" stroke="#66717A" stroke-width="2" />
+        <path
+          d="M151 75v14M144 82h14M146 77l10 10M156 77l-10 10"
+          stroke="#FFA526"
+          stroke-width="2"
+        />
+        <circle cx="151" cy="82" r="2.5" fill="#F6F4EC" />
+      </g>
+    </svg>

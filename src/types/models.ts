@@ -4,6 +4,8 @@ export type Ruta = {
   id: string;
   nombre: string;
   polyline: LatLng[];
+  verificada?: boolean;
+  calles?: string[];
 };
 
 export type Parada = {

@@ -42,6 +42,32 @@ Para generar el build nativo en la nube:
 npx eas build --profile development --platform android
 ```
 
+La compilación `development` abre el selector de servidores de Expo y necesita
+Metro en el PC. Para instalar un APK que abra sin el PC, usa el perfil
+`standalone` (incluye el JavaScript en el APK):
+
+```bash
+npx eas-cli login
+npx eas-cli build --profile standalone --platform android
+```
+
+El icono de chiva y la pantalla nativa de inicio se incorporan al APK al
+compilar; una actualización de JavaScript no cambia el icono de un APK ya
+instalado. Tras instalar el nuevo APK, el bus se anima mientras la app termina
+de preparar fuentes y sesión.
+
+### Recorridos de los letreros
+
+El panel del conductor muestra los textos de los tres letreros aportados como
+referencia. Sus nombres y destinos no representan por sí solos una calle ni una
+línea GPS. En Firebase, una ruta se habilita para rastreo cuando existe en
+`rutas/{id}` con `verificada: true`, `nombre`, `polyline` ordenada (al menos dos
+puntos `{latitude, longitude}` válidos) y, opcionalmente, `calles` como lista de
+calles verificadas en orden. Las paradas correspondientes van en `paradas` con
+`ruta_id` igual al ID de la ruta. El pasajero puede elegir cualquier ruta
+habilitada y el mapa y ETA usan su trazado. La ruta piloto incluida en
+`firebase/seed.json` es solo una demostración y carece de `verificada: true`.
+
 ### Versión de Kotlin en Android
 
 El build de Android fija `android.kotlinVersion` en `2.3.21` dentro del plugin

@@ -53,6 +53,12 @@ export const firebaseRepository: Repository = {
     });
   },
 
+  subscribeRoutes(onData): Unsubscribe {
+    return onValue(ref(db(), 'rutas'), (snapshot: DataSnapshot) => {
+      onData(toList<Ruta>(snapshot.val()));
+    });
+  },
+
   subscribeStops(routeId, onData): Unsubscribe {
     return onValue(ref(db(), 'paradas'), (snapshot: DataSnapshot) => {
       const paradas = toList<Parada>(snapshot.val()).filter(

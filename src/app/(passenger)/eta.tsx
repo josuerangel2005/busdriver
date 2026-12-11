@@ -22,6 +22,7 @@ import {
   type LatencyLog,
 } from '@/lib/fieldTest';
 import { exportWaitsCsv, finishWait, listWaits, startWait } from '@/lib/metrics';
+import { useRouteStore } from '@/stores/route';
 
 type ActiveTrial = {
   waitId: string;
@@ -33,7 +34,8 @@ type ActiveTrial = {
 
 export default function PassengerEtaScreen() {
   const router = useRouter();
-  const { ruta, paradas, vehiculos } = usePilotData();
+  const selectedId = useRouteStore((state) => state.selectedId);
+  const { ruta, paradas, vehiculos } = usePilotData(selectedId);
   const now = useNow(5_000);
   const [selectedStopId, setSelectedStopId] = useState<string | null>(null);
   const [activeTrial, setActiveTrial] = useState<ActiveTrial | null>(null);
